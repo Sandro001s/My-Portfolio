@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandro Bedineishvili — Sales &amp; Marketing</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2316263B'/%3E%3Cpath d='M15 30h70v55H15z' fill='%23C9A969'/%3E%3Cpath d='M15 30l10-10h25l6 10z' fill='%23E3D3A4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16263B;
+    --navy-deep:#0E1A29;
+    --paper:#F7F4ED;
+    --paper-edge:#EDE8DA;
+    --line:rgba(22,38,59,0.14);
+    --line-soft:rgba(22,38,59,0.08);
+    --manila:#C9A969;
+    --manila-soft:#E3D3A4;
+    --brass:#A9824F;
+    --charcoal:#272420;
+    --charcoal-soft:#5B564C;
+    --oxblood:#8C3A2C;
+    --cream:#F2ECDC;
+    --display:'Spectral', Georgia, serif;
+    --body:'IBM Plex Sans', -apple-system, sans-serif;
+    --mono:'IBM Plex Mono', 'Courier New', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--body);
+    background:var(--paper);
+    color:var(--charcoal);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--manila-soft);}
+  :focus-visible{outline:2px solid var(--oxblood);outline-offset:3px;}
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px;}
+
+  /* ===== HERO / COVER ===== */
+  .cover{
+    background:
+      radial-gradient(ellipse 120% 80% at 30% -10%, rgba(169,130,79,0.16), transparent 60%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:var(--cream);
+    position:relative;
+    overflow:hidden;
+    padding:64px 0 90px;
+  }
+  .cover::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:38px 38px;
+    pointer-events:none;
+  }
+  .cover-inner{position:relative; z-index:1;}
+  .file-meta{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--manila-soft);
+    opacity:0.85;
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    margin-bottom:28px;
+    border-bottom:1px solid rgba(242,236,220,0.18);
+    padding-bottom:18px;
+  }
+  .cover-grid{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:32px;
+    align-items:start;
+  }
+  .cover h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(2.4rem, 6vw, 4.1rem);
+    letter-spacing:0.01em;
+    line-height:1.05;
+    color:var(--cream);
+    text-shadow:0 1px 0 rgba(0,0,0,0.4), 0 -1px 0 rgba(255,255,255,0.04);
+  }
+  .cover .role{
+    font-family:var(--display);
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.05rem, 2.4vw, 1.4rem);
+    color:var(--manila-soft);
+    margin-top:10px;
+  }
+  .cover .loc{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.04em;
+    color:rgba(242,236,220,0.7);
+    margin-top:16px;
+  }
+
+  /* stamp */
+  .stamp{
+    width:128px; height:128px;
+    border-radius:50%;
+    border:2.5px solid var(--oxblood);
+    display:flex; align-items:center; justify-content:center;
+    transform:rotate(-9deg);
+    flex-shrink:0;
+    position:relative;
+    color:var(--oxblood);
+    background:rgba(140,58,44,0.05);
+    animation:stamp-in 0.5s cubic-bezier(.2,.9,.3,1.2) 0.15s both;
+  }
+  .stamp::before{
+    content:"";
+    position:absolute; inset:7px;
+    border:1px dashed var(--oxblood);
+    border-radius:50%;
+    opacity:0.55;
+  }
+  .stamp-text{
+    font-family:var(--mono);
+    font-weight:600;
+    font-size:11.5px;
+    letter-spacing:0.08em;
+    text-align:center;
+    line-height:1.5;
+    text-transform:uppercase;
+  }
+  @keyframes stamp-in{
+    from{opacity:0; transform:rotate(-9deg) scale(1.6);}
+    to{opacity:1; transform:rotate(-9deg) scale(1);}
+  }
+
+  .cover-actions{
+    display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-decoration:none;
+    padding:11px 20px;
+    border-radius:2px;
+    display:inline-block;
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+  .btn-primary{background:var(--manila); color:var(--navy-deep); font-weight:600;}
+  .btn-primary:hover{background:var(--manila-soft); transform:translateY(-1px);}
+  .btn-ghost{border:1px solid rgba(242,236,220,0.35); color:var(--cream);}
+  .btn-ghost:hover{border-color:var(--manila-soft); transform:translateY(-1px);}
+
+  /* ===== FOLDER TABS NAV ===== */
+  .tabs-bar{
+    position:sticky; top:0; z-index:50;
+    background:var(--manila-soft);
+    border-bottom:1px solid var(--line);
+  }
+  .tabs{
+    display:flex;
+    max-width:920px; margin:0 auto;
+    padding:0 28px;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none;}
+  .tabs a{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--charcoal-soft);
+    padding:14px 18px 12px;
+    white-space:nowrap;
+    border-bottom:3px solid transparent;
+    transition:color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .tabs a:hover{color:var(--navy); background:rgba(255,255,255,0.3);}
+  .tabs a.active{color:var(--navy); border-bottom-color:var(--oxblood); background:var(--paper); font-weight:600;}
+
+  /* ===== SECTIONS ===== */
+  section{padding:64px 0; border-bottom:1px solid var(--line-soft);}
+  section:last-of-type{border-bottom:none;}
+
+  .sec-head{
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom:36px;
+  }
+  .sec-num{
+    font-family:var(--mono); font-size:13px; color:var(--brass);
+    border:1px solid var(--brass); border-radius:50%;
+    width:30px; height:30px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .sec-head h2{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(1.5rem, 3vw, 2rem);
+    color:var(--navy);
+  }
+  .sec-tag{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--charcoal-soft);
+    margin-left:auto; padding-top:6px;
+  }
+
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity 0.5s ease, transform 0.5s ease;}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+
+  /* PROFILE */
+  .profile-grid{display:grid; grid-template-columns:1.6fr 1fr; gap:48px;}
+  .profile-grid p{font-size:1.05rem; color:var(--charcoal);}
+  .profile-grid p + p{margin-top:16px;}
+  .facts{
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-left:3px solid var(--brass);
+    padding:22px 24px;
+    height:fit-content;
+  }
+  .facts dt{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--brass); margin-top:14px;
+  }
+  .facts dt:first-child{margin-top:0;}
+  .facts dd{font-size:0.95rem; margin-top:3px; color:var(--charcoal);}
+
+  /* EXPERIENCE — ledger entries */
+  .entry{
+    display:grid;
+    grid-template-columns:140px 1fr;
+    gap:24px;
+    padding:28px 0;
+    border-top:1px solid var(--line-soft);
+  }
+  .entry:first-child{border-top:none; padding-top:0;}
+  .entry-meta{font-family:var(--mono); font-size:12px; color:var(--charcoal-soft); line-height:1.7;}
+  .entry-meta .tag{
+    display:inline-block; color:var(--oxblood); font-weight:600;
+    border:1px solid var(--oxblood); border-radius:2px;
+    padding:2px 6px; margin-bottom:8px; letter-spacing:0.04em;
+  }
+  .entry h3{font-family:var(--display); font-weight:600; font-size:1.25rem; color:var(--navy);}
+  .entry .org{font-size:0.92rem; color:var(--charcoal-soft); margin-top:2px;}
+  .entry ul{margin:14px 0 0 0; padding-left:20px;}
+  .entry li{margin-bottom:6px; font-size:0.97rem;}
+  .case-note{
+    margin-top:14px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--brass);
+    border-top:1px dashed var(--line);
+    padding-top:10px;
+  }
+  .case-note b{color:var(--navy);}
+
+  /* SKILLS */
+  .skill-group{margin-bottom:28px;}
+  .skill-group h4{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--brass); margin-bottom:12px;
+  }
+  .chips{display:flex; flex-wrap:wrap; gap:10px;}
+  .chip{
+    font-family:var(--mono); font-size:12.5px;
+    border:1.5px solid var(--navy);
+    color:var(--navy);
+    padding:6px 13px;
+    border-radius:2px;
+    position:relative;
+    transform:rotate(var(--r, 0deg));
+  }
+  .langs{display:flex; gap:36px; margin-top:8px; flex-wrap:wrap;}
+  .lang b{font-family:var(--display); font-size:1.05rem; color:var(--navy); display:block;}
+  .lang span{font-family:var(--mono); font-size:12px; color:var(--charcoal-soft);}
+
+  /* EDUCATION */
+  .edu-entry{padding:18px 0; border-top:1px solid var(--line-soft); display:grid; grid-template-columns:140px 1fr; gap:24px;}
+  .edu-entry:first-child{border-top:none; padding-top:0;}
+  .edu-entry h3{font-family:var(--display); font-weight:600; font-size:1.15rem; color:var(--navy);}
+  .edu-entry .org{font-size:0.92rem; color:var(--charcoal-soft); margin-top:2px;}
+  .status{
+    display:inline-block; margin-top:8px;
+    font-family:var(--mono); font-size:11px; letter-spacing:0.05em;
+    text-transform:uppercase; color:var(--brass);
+    border:1px solid var(--brass); padding:2px 7px;
+  }
+
+  /* CONTACT / BACK COVER */
+  .back-cover{
+    background:linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 100%);
+    color:var(--cream);
+    padding:70px 0 50px;
+  }
+  .back-cover h2{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(1.6rem, 3.4vw, 2.2rem);
+    margin-bottom:10px;
+  }
+  .back-cover .sub{color:var(--manila-soft); font-family:var(--display); font-style:italic; margin-bottom:36px;}
+  .contact-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:24px; margin-bottom:40px;}
+  .contact-grid dt{font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--manila-soft); margin-bottom:6px;}
+  .contact-grid dd a, .contact-grid dd{font-size:1rem; color:var(--cream); text-decoration:none;}
+  .contact-grid dd a:hover{color:var(--manila-soft); text-decoration:underline;}
+  .footer-line{
+    border-top:1px solid rgba(242,236,220,0.15);
+    padding-top:20px; margin-top:20px;
+    font-family:var(--mono); font-size:11.5px; color:rgba(242,236,220,0.55);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  @media (max-width:680px){
+    .cover-grid{grid-template-columns:1fr; gap:24px;}
+    .stamp{width:104px; height:104px;}
+    .profile-grid{grid-template-columns:1fr;}
+    .entry, .edu-entry{grid-template-columns:1fr;}
+    .entry-meta{display:flex; align-items:center; gap:10px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap cover-inner">
+    <div class="file-meta">
+      <span>FILE NO. SB&#8202;/&#8202;2026</span>
+      <span>TBILISI, GEORGIA</span>
+      <span>STATUS: OPEN</span>
+    </div>
+    <div class="cover-grid">
+      <div>
+        <h1>Sandro<br>Bedineishvili</h1>
+        <p class="role">Sales &amp; Marketing — Outreach, Lead Generation, Client Relations</p>
+        <p class="loc">Secondary focus: Customer Support</p>
+        <div class="cover-actions">
+          <a class="btn btn-primary" href="#experience">View Case Log</a>
+          <a class="btn btn-ghost" href="#contact">Contact</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/sandro-bedineishvili-2b175028b/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="stamp" aria-hidden="true">
+        <div class="stamp-text">Available<br>for Hire</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs-bar">
+  <div class="tabs" id="tabs">
+    <a href="#profile" class="tab-link active">Profile</a>
+    <a href="#experience" class="tab-link">Experience</a>
+    <a href="#skills" class="tab-link">Skills</a>
+    <a href="#education" class="tab-link">Education</a>
+    <a href="#contact" class="tab-link">Contact</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="profile">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>Profile</h2>
+      <span class="sec-tag">Subject Summary</span>
+    </div>
+    <div class="profile-grid reveal">
+      <div>
+        <p>I started out in front-end development, which is where I built my problem-solving habits — break the thing down, find what's actually broken, fix it. Along the way I found I cared more about the people on the other end of the screen than the code itself, and moved toward marketing and sales: understanding what a customer actually needs, then building an approach that gets there.</p>
+        <p>Since then I've run outreach campaigns from cold call to closed lead, sold paid social packages to local businesses, and spent a year handling real cases for real citizens inside a government enforcement bureau — work that left no room for a dropped follow-up or a vague answer. I'm now focused on sales and marketing roles, with customer support as a close second.</p>
+      </div>
+      <dl class="facts">
+        <dt>Based In</dt><dd>Tbilisi, Georgia</dd>
+        <dt>Focus</dt><dd>Sales &amp; Marketing</dd>
+        <dt>Secondary</dt><dd>Customer Support</dd>
+        <dt>Languages</dt><dd>Georgian, English</dd>
+        <dt>Status</dt><dd>Available for hire</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>Experience</h2>
+      <span class="sec-tag">Case Log</span>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-meta">
+        <span class="tag">Entry 01</span><br>
+        Self-directed
+      </div>
+      <div>
+        <h3>Freelance Outreach &amp; Lead Generation</h3>
+        <p class="org">Clients: LLC Globus, LLC Pabinvest, LLC Microlend</p>
+        <ul>
+          <li>Ran cold call, cold email, and cold DM campaigns to open conversations with potential clients</li>
+          <li>Sold Facebook and Instagram advertising packages to local businesses</li>
+          <li>Built and managed prospect lists from first contact through follow-up</li>
+          <li>Sharpened sales, negotiation, and communication skills through direct client work</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-meta">
+        <span class="tag">Entry 02</span><br>
+        Jan 2025 – May 2026
+      </div>
+      <div>
+        <h3>National Bureau of Enforcement</h3>
+        <p class="org">Case Administration, Georgia</p>
+        <ul>
+          <li>Managed and processed enforcement cases in line with Georgian legislation</li>
+          <li>Communicated daily with citizens, legal representatives, and public institutions on case status</li>
+          <li>Entered and maintained case data across internal information systems</li>
+          <li>Held procedures, deadlines, and regulatory requirements under consistent pressure</li>
+          <li>Supported senior officers with case execution and administrative work</li>
+        </ul>
+        <p class="case-note"><b>Why it transfers:</b> daily negotiation with people under pressure, and zero tolerance for a dropped follow-up — the same muscle sales work runs on.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>Skills</h2>
+      <span class="sec-tag">On File</span>
+    </div>
+
+    <div class="reveal">
+      <div class="skill-group">
+        <h4>Sales &amp; Outreach</h4>
+        <div class="chips">
+          <span class="chip" style="--r:-1deg">Cold Calling</span>
+          <span class="chip" style="--r:1deg">Email &amp; DM Outreach</span>
+          <span class="chip" style="--r:-0.5deg">Lead Generation</span>
+          <span class="chip" style="--r:1.5deg">Paid Social Ads (Meta)</span>
+          <span class="chip" style="--r:-1deg">Negotiation</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Client &amp; Communication</h4>
+        <div class="chips">
+          <span class="chip" style="--r:1deg">Customer Orientation</span>
+          <span class="chip" style="--r:-1deg">Crisis Management</span>
+          <span class="chip" style="--r:0.5deg">Cross-Stakeholder Communication</span>
+          <span class="chip" style="--r:-1.5deg">Adaptability to Change</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Core Strengths</h4>
+        <div class="chips">
+          <span class="chip" style="--r:-0.5deg">Problem Solving</span>
+          <span class="chip" style="--r:1deg">Creative Thinking</span>
+          <span class="chip" style="--r:-1deg">Data Analysis</span>
+          <span class="chip" style="--r:1.5deg">Fast Learner</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <div class="langs">
+          <div class="lang"><b>Georgian</b><span>Native</span></div>
+          <div class="lang"><b>English</b><span>Advanced</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2>Education</h2>
+      <span class="sec-tag">Records</span>
+    </div>
+
+    <div class="reveal">
+      <div class="edu-entry">
+        <div class="entry-meta">2024 – 2028</div>
+        <div>
+          <h3>Alte University</h3>
+          <p class="org">IT, Computer Science</p>
+          <span class="status">Currently on pause</span>
+        </div>
+      </div>
+      <div class="edu-entry">
+        <div class="entry-meta">Oct 2023 – Aug 2024</div>
+        <div>
+          <h3>JL Academy</h3>
+          <p class="org">Front-end Developer Certificate</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="back-cover" id="contact">
+  <div class="wrap">
+    <h2>Open to the next opportunity</h2>
+    <p class="sub">Case file complete — conversation open.</p>
+    <dl class="contact-grid">
+      <div><dt>Phone</dt><dd><a href="tel:+995557753956">+995 557 753 956</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:sandro.bedineishvili01@gmail.com">sandro.bedineishvili01@gmail.com</a></dd></div>
+      <div><dt>Location</dt><dd>Tbilisi, Georgia</dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/sandro-bedineishvili-2b175028b/" target="_blank" rel="noopener">linkedin.com/in/sandro-bedineishvili</a></dd></div>
+    </dl>
+    <div class="footer-line">
+      <span>Sandro Bedineishvili</span>
+      <span>Sales &amp; Marketing Portfolio — 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // scroll-spy for folder tabs
+  const links = Array.from(document.querySelectorAll('.tab-link'));
+  const sections = links.map(l => document.querySelector(l.getAttribute('href')));
+  const setActive = (id) => {
+    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+  };
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+    sections.forEach(s => s && obs.observe(s));
+
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); revealObs.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+  }
+</script>
+
+</body>
+</html>
